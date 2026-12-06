@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My TODO App</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+    li { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+    li.done span { text-decoration: line-through; color: #888; }
+    li span { flex: 1; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>My TODO List</h1>
+  <input id="title" placeholder="New task..."> <button id="add">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    function render(tasks) {
+      $('#list').empty();
+      tasks.forEach(t => {
+        const li = $('<li>').toggleClass('done', t.is_done == 1);
+        li.append($('<span>').text(t.title).on('click', () => send('toggle', {id: t.id})));
+        li.append($('<button>').text('Delete').on('click', () => send('delete', {id: t.id})));
+        $('#list').append(li);
+      });
+    }
+    function send(action, data) {
+      $.post('api.php', {action, ...data}, render, 'json');
+    }
+    $('#add').on('click', () => {
+      const title = $('#title').val().trim();
+      if (title) { send('add', {title}); $('#title').val(''); }
+    });
+    $.getJSON('api.php?action=list', render);
+  </script>
+</body>
+</html>
