@@ -1,6 +1,6 @@
 # Daylight TODO
 
-A small full-stack task planner for XAMPP using HTML, CSS, JavaScript, PHP, MySQL, and jQuery-compatible browser techniques (Fetch API).
+A small full-stack task planner for XAMPP using HTML, CSS, JavaScript, jQuery, PHP, and MySQL.
 
 ## Run it with XAMPP
 
